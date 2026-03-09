@@ -1,0 +1,11 @@
+CREATE TABLE topicos (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(200) NOT NULL,
+    mensaje TEXT NOT NULL,
+    fecha_creacion DATETIME NOT NULL,
+    status ENUM('ABIERTO','CERRADO','NO_RESPONDIDO') DEFAULT 'NO_RESPONDIDO',
+    autor_id BIGINT NOT NULL,
+    curso VARCHAR(100) NOT NULL,
+    activo TINYINT DEFAULT 1,
+    FOREIGN KEY (autor_id) REFERENCES usuarios(id)
+);
